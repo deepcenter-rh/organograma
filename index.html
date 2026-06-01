@@ -1,0 +1,203 @@
+
+<div style="width:100%;overflow-x:auto;padding:16px 0 32px">
+<svg id="org" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Arial,sans-serif"></svg>
+</div>
+<script>
+(function(){
+const S=document.getElementById('org');
+const NS='http://www.w3.org/2000/svg';
+function mk(tag,a){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);S.appendChild(e);return e;}
+function ins(tag,a){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);S.insertBefore(e,S.firstChild);return e;}
+
+const C={
+  ceo:{bg:'#111827',bd:'#374151'},
+  dir:{bg:'#1e1b4b',bd:'#4338ca'},
+  ger:{bg:'#052e16',bd:'#16a34a'},
+  sr: {bg:'#0c2340',bd:'#2563eb'},
+  jr: {bg:'#2c1a0e',bd:'#b45309'},
+  pl: {bg:'#2d1e00',bd:'#ca8a04'},
+  ext:{bg:'#1a1535',bd:'#7c3aed'},
+};
+const TXT={'#111827':'#fff','#1e1b4b':'#e0e7ff','#052e16':'#dcfce7','#0c2340':'#dbeafe','#2c1a0e':'#fef3c7','#2d1e00':'#fef9c3','#1a1535':'#ddd6fe'};
+const SUB={'#111827':'rgba(255,255,255,.55)','#1e1b4b':'#a5b4fc','#052e16':'#86efac','#0c2340':'#93c5fd','#2c1a0e':'#fbbf24','#2d1e00':'#fde047','#1a1535':'#c4b5fd'};
+
+const BW=148, BH=46, GAPX=12, GAPY=40, STEP=BW+GAPX;
+const HEADER_H=52;
+
+function node(x,y,name,role,c,w){
+  const bw=w||BW;
+  mk('rect',{x,y,width:bw,height:BH,rx:8,fill:c.bg,stroke:c.bd,'stroke-width':'1.5'});
+  const nfs=name.length>22?'10':'11';
+  mk('text',{x:x+bw/2,y:y+15,'text-anchor':'middle','dominant-baseline':'central','font-size':nfs,'font-weight':'bold','font-family':'Arial',fill:TXT[c.bg]||'#fff'}).textContent=name;
+  const rfs=role.length>24?'9':'10';
+  mk('text',{x:x+bw/2,y:y+33,'text-anchor':'middle','dominant-baseline':'central','font-size':rfs,'font-family':'Arial',fill:SUB[c.bg]||'#aaa'}).textContent=role;
+  return {cx:x+bw/2,top:y,bot:y+BH,x,y,w:bw,h:BH};
+}
+function nodeD(x,y,name,role,c,w){
+  const bw=w||BW;
+  mk('rect',{x,y,width:bw,height:BH,rx:8,fill:c.bg,stroke:c.bd,'stroke-width':'1.5','stroke-dasharray':'5 3'});
+  const nfs=name.length>22?'10':'11';
+  mk('text',{x:x+bw/2,y:y+15,'text-anchor':'middle','dominant-baseline':'central','font-size':nfs,'font-weight':'bold','font-family':'Arial',fill:TXT[c.bg]||'#fff'}).textContent=name;
+  const rfs=role.length>24?'9':'10';
+  mk('text',{x:x+bw/2,y:y+33,'text-anchor':'middle','dominant-baseline':'central','font-size':rfs,'font-family':'Arial',fill:SUB[c.bg]||'#aaa'}).textContent=role;
+  return {cx:x+bw/2,top:y,bot:y+BH,x,y,w:bw,h:BH};
+}
+function sumB(x,y,area,cargo,hc){
+  const h=60;
+  mk('rect',{x,y,width:BW,height:h,rx:6,fill:'#12192a',stroke:'#1e3a5f','stroke-width':'1'});
+  mk('text',{x:x+BW/2,y:y+11,'text-anchor':'middle','dominant-baseline':'central','font-size':'8','font-family':'Arial',fill:'#64748b'}).textContent=area.toUpperCase();
+  mk('text',{x:x+BW/2,y:y+27,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'bold','font-family':'Arial',fill:'#cbd5e1'}).textContent=cargo;
+  mk('rect',{x:x+BW/2-20,y:y+38,width:40,height:14,rx:7,fill:'#1e3a5f'});
+  mk('text',{x:x+BW/2,y:y+45,'text-anchor':'middle','dominant-baseline':'central','font-size':'9','font-weight':'bold','font-family':'Arial',fill:'#60a5fa'}).textContent=hc;
+  return {cx:x+BW/2,top:y,bot:y+h,x,w:BW};
+}
+function vl(x,y1,y2,c,da){mk('line',{x1:x,y1,x2:x,y2,stroke:c||'#475569','stroke-width':'1.5',...(da?{'stroke-dasharray':da}:{})});}
+function hl(x1,x2,y,c,da){if(x1>x2)[x1,x2]=[x2,x1];mk('line',{x1,y1:y,x2,y2:y,stroke:c||'#475569','stroke-width':'1.5',...(da?{'stroke-dasharray':da}:{})});}
+function conn(par,kids,c){
+  const my=par.bot+18; vl(par.cx,par.bot,my,c);
+  if(kids.length===1){vl(kids[0].cx,my,kids[0].top,c);}
+  else{hl(kids[0].cx,kids[kids.length-1].cx,my,c);kids.forEach(k=>vl(k.cx,my,k.top,c));}
+}
+function connV(p,c,col){vl(p.cx,p.bot,c.top,col||'#475569');}
+function fLabel(cx,y,txt,bg,tc){
+  const tw=txt.length*7.5+24;
+  mk('rect',{x:cx-tw/2,y:y-10,width:tw,height:20,rx:10,fill:bg});
+  mk('text',{x:cx,y:y+1,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'bold','font-family':'Arial',fill:tc,'letter-spacing':'0.5'}).textContent=txt;
+}
+
+const CEO_Y=HEADER_H+30, LABEL_Y=CEO_Y+BH+30;
+const R1=LABEL_Y+24, R2=R1+BH+GAPY, R3=R2+BH+GAPY, R4=R3+BH+GAPY, SUM_Y=R4+BH+24;
+
+// ── FRENTE 1 ──────────────────────────────────────────────
+const F1x=24, F1pad=16;
+const x_TI=F1x+F1pad, x_FIN=x_TI+STEP, x_RH=x_FIN+STEP;
+const nTI  = node(x_TI,  R1,'Cristiano S.B.Marque','Administrador de Redes',C.ger);
+const nFIN = node(x_FIN, R1,'Marcos Lopes','Diretor Financeiro',C.dir);
+const nRH  = node(x_RH,  R1,'Cintia Rocha','Head de RH',C.dir);
+const nMYK = node(x_FIN, R2,'Mykhann Ferreira','Coordenador Financeiro',C.sr);
+const nTAI = node(x_FIN, R3,'Taiza Gomes Menezes','Analista Sênior',C.jr);
+const nYZZ = node(x_RH,  R2,'Yzzia Nicolli Souza','Analista de RH',C.jr);
+connV(nFIN,nMYK); connV(nMYK,nTAI); connV(nRH,nYZZ);
+const F1w=STEP*3+F1pad, F1bottom=R3+BH+F1pad;
+
+// ── FRENTE 2 ──────────────────────────────────────────────
+const F2x=F1x+F1w+20, F2pad=16;
+const F2people=[
+  {n:'Daniel Freire de Lima', r:'Estrategista e Arquiteto de Produto'},
+  {n:'Lucas Teodoro',         r:'Engenheiro Sênior'},
+  {n:'Leonardo Aquino',       r:'Novos Negócios'},
+  {n:'Carlos M. Ulbricht',    r:'Gerente Comercial'},
+  {n:'Vitor Teofilo',         r:'Analista de Produto'},
+  {n:'Thiago Castro',         r:'Consultor Comercial'},
+  {n:'Leticia Machado',       r:'Consultora Comercial'},
+];
+const F2cols=3;
+F2people.forEach(({n,r},i)=>{
+  const col=i%F2cols, row=Math.floor(i/F2cols);
+  nodeD(F2x+F2pad+col*STEP, R1+row*(BH+12), n, r, C.ext);
+});
+const F2rows=Math.ceil(F2people.length/F2cols);
+const F2w=STEP*F2cols+F2pad, F2bottom=R1+F2rows*(BH+12)-12+F2pad;
+
+// ── FRENTE 3 ──────────────────────────────────────────────
+const F3x=F2x+F2w+20, F3pad=16;
+const c0=F3x+F3pad;
+const clo_cx=c0+STEP*1+BW/2, jul_cx=c0+STEP*2+BW/2;
+const dei_cx=(clo_cx+jul_cx)/2;
+const nDES = node(c0,           R2,'Desiree Manoel','Gerente de Projetos',C.ger);
+const nDEI = node(dei_cx-BW/2, R2,'Deivisson G. Lima','Gerente de Engenharia',C.ger);
+const ali_cx=c0+STEP*3+(STEP*3+BW)/2;
+const nALI = node(ali_cx-BW/2, R2,'Alice Santos','Gerente de Planejamento',C.ger);
+const nCAR = node(c0+STEP*7,   R2,'Carina C. Ballestero','Gerente de Projetos',C.ger);
+const vic_cx=(nDES.cx+nCAR.cx+BW)/2;
+const nVIC = node(vic_cx-80, R1,'Victor Oliveira Silva','Diretor Operacional',C.dir,160);
+conn(nVIC,[nDES,nDEI,nALI,nCAR]);
+const nCLO = node(c0+STEP*1, R3,'Clovis Bleinat','Coordenador de Engenharia',C.sr);
+const nJUL = node(c0+STEP*2, R3,'Juliana Bravo','Desenvolvedora Sênior',C.sr);
+conn(nDEI,[nCLO,nJUL]);
+const nBAR  = node(c0+STEP*3, R3,'Barbara Carvalho','Gerente de Speech Analytics',C.ger);
+const nCAI  = node(c0+STEP*4, R3,'Caio Zangarini','Coordenador de Planejamento',C.sr);
+const nELI  = node(c0+STEP*5, R3,'Elizabete Clarisse','Coordenadora de Planejamento',C.sr);
+const nRAQ  = node(c0+STEP*6, R3,'Raquel Mayumi','Supervisora de Projetos',C.sr);
+conn(nALI,[nBAR,nCAI,nELI,nRAQ]);
+const nSAR  = node(c0+STEP*5, R4,'Sarah S. Ricciotti','Analista de Dados Júnior',C.jr);
+connV(nELI,nSAR);
+const nTAIS = node(c0+STEP*6, R4,'Tais Zamora de Matos','Analista de Projetos',C.jr);
+connV(nRAQ,nTAIS);
+const nKAY = node(c0+STEP*7, R3,'Kayque Prado','Desenvolvedor Sênior',C.ger);
+conn(nCAR,[nKAY]);
+
+let sy1=SUM_Y;
+[['Engenharia','Engenheiro Sênior','1 HC'],['Engenharia','Engenheiro Pleno','2 HCs'],
+ ['Engenharia','Engenheiro de IA','1 HC'],['Engenharia','Engenheiro de Dados','1 HC'],
+ ['Engenharia','Engenheira Dados Áudio','1 HC']].forEach(([a,c,h],i)=>{sumB(nCLO.x,sy1,a,c,h);if(i===0)vl(nCLO.cx,nCLO.bot,sy1);sy1+=66;});
+let sy2=SUM_Y;
+[['Desenvolvimento','Desenvolvedor Pleno','4 HCs'],['Desenvolvimento','Desenvolvedor Full Stack','1 HC'],
+ ['Desenvolvimento','Desenvolvedor','2 HCs'],['Engenharia','Engenheiro de IA','1 HC']].forEach(([a,c,h],i)=>{sumB(nJUL.x,sy2,a,c,h);if(i===0)vl(nJUL.cx,nJUL.bot,sy2);sy2+=66;});
+let sy3=SUM_Y;
+[['Speech Analytics','Analista de Monitoria','2 HCs'],['Speech Analytics','Qualidade','1 HC'],
+ ['Operações Bradesco','Analista Júnior','1 HC'],['Planejamento','Analista de Planejamento','1 HC']].forEach(([a,c,h],i)=>{sumB(nBAR.x,sy3,a,c,h);if(i===0)vl(nBAR.cx,nBAR.bot,sy3);sy3+=66;});
+let sy4=SUM_Y;
+[['Planejamento','Analista Pleno','2 HCs'],['NOC','Líder de NOC','1 HC'],
+ ['NOC','Analista de NOC Júnior','1 HC']].forEach(([a,c,h],i)=>{sumB(nCAI.x,sy4,a,c,h);if(i===0)vl(nCAI.cx,nCAI.bot,sy4);sy4+=66;});
+let sy5=R3+BH+18;
+[['Projetos','Supervisora de Projetos','1 HC'],['Projetos','Analista de Projetos','1 HC'],
+ ['Operações Bradesco','Analista Jurídico','1 HC']].forEach(([a,c,h])=>{sumB(c0+STEP*8,sy5,a,c,h);sy5+=66;});
+const jCarY=nCAR.bot+18;
+vl(nCAR.cx,nCAR.bot,jCarY);
+hl(nKAY.cx,c0+STEP*8+BW/2,jCarY);
+vl(nKAY.cx,jCarY,nKAY.top);
+vl(c0+STEP*8+BW/2,jCarY,R3+BH+18);
+
+const F3w=STEP*9+F3pad*2;
+const F3bottom=Math.max(sy1,sy2,sy3,sy4,sy5,nSAR.bot,nTAIS.bot)+F3pad;
+
+// ── CEO ───────────────────────────────────────────────────
+const totalW=F3x+F3w+24;
+const nCEO=node(totalW/2-80,CEO_Y,'Gabriel Camargo','CEO',C.ceo,160);
+const jy=CEO_Y+BH+16;
+const f1cx=F1x+F1w/2, f2cx=F2x+F2w/2, f3cx=F3x+F3w/2;
+vl(nCEO.cx,nCEO.bot,jy);
+hl(f1cx,f3cx,jy);
+vl(f1cx,jy,LABEL_Y+2,'#475569');
+vl(f2cx,jy,LABEL_Y+2,'#7c3aed','5 3');
+vl(f3cx,jy,LABEL_Y+2,'#475569');
+
+// ── backgrounds ───────────────────────────────────────────
+const fTop=LABEL_Y-12, fBot=Math.max(F1bottom,F2bottom,F3bottom)+8;
+ins('rect',{x:F1x,y:fTop,width:F1w,height:fBot-fTop,rx:14,fill:'rgba(5,46,22,0.2)',stroke:'#16a34a','stroke-width':'2','stroke-dasharray':'7 3'});
+ins('rect',{x:F2x,y:fTop,width:F2w,height:fBot-fTop,rx:14,fill:'rgba(30,21,53,0.28)',stroke:'#7c3aed','stroke-width':'2','stroke-dasharray':'7 3'});
+ins('rect',{x:F3x,y:fTop,width:F3w,height:fBot-fTop,rx:14,fill:'rgba(15,30,60,0.22)',stroke:'#2563eb','stroke-width':'2','stroke-dasharray':'7 3'});
+fLabel(F1x+F1w/2,LABEL_Y,'Áreas Corporativas','#16a34a','#fff');
+fLabel(F2x+F2w/2,LABEL_Y,'Desenvolvimento de Produtos e Mercado','#7c3aed','#fff');
+fLabel(F3x+F3w/2,LABEL_Y,'Operações Bradesco','#2563eb','#fff');
+
+// ── HEADER ────────────────────────────────────────────────
+const totalH=fBot+40;
+S.setAttribute('width',totalW);
+S.setAttribute('height',totalH);
+S.setAttribute('viewBox',`0 0 ${totalW} ${totalH}`);
+
+mk('rect',{x:0,y:0,width:totalW,height:HEADER_H,fill:'#0f172a'});
+mk('line',{x1:0,y1:HEADER_H,x2:totalW,y2:HEADER_H,stroke:'#1e3a5f','stroke-width':'1.5'});
+
+// "Deep" in white, "|" in blue, "AISphere" in electric blue, "- Organograma" in gray
+const ty = HEADER_H/2+1;
+// measure approximate text positions
+const t1 = mk('text',{x:24,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#ffffff'});
+t1.textContent='Deep';
+const t2 = mk('text',{x:72,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#3b82f6'});
+t2.textContent='|';
+const t3 = mk('text',{x:86,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#60a5fa'});
+t3.textContent='AISphere';
+const t4 = mk('text',{x:206,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'13','font-weight':'normal','font-family':'Arial',fill:'#94a3b8'});
+t4.textContent='— Organograma';
+
+// right side: date + HC badge
+mk('text',{x:totalW-24,y:HEADER_H/2-8,'text-anchor':'end','dominant-baseline':'central','font-size':'9','font-family':'Arial',fill:'#64748b'}).textContent='Referência: Jun/2026';
+mk('text',{x:totalW-68,y:HEADER_H/2+10,'text-anchor':'end','dominant-baseline':'central','font-size':'10','font-family':'Arial',fill:'#94a3b8'}).textContent='Total de Prestadores:';
+mk('rect',{x:totalW-58,y:HEADER_H/2+2,width:46,height:18,rx:9,fill:'#2563eb'});
+mk('text',{x:totalW-35,y:HEADER_H/2+11,'text-anchor':'middle','dominant-baseline':'central','font-size':'11','font-weight':'bold','font-family':'Arial',fill:'#ffffff'}).textContent='57 HCs';
+
+})();
+</script>
