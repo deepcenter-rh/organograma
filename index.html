@@ -1,203 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEP | AISphere — Organograma</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EDF2F7;
+  --hdr: #1A3A5C;
+  --ceo: #1A3A5C;
+  --corp: #1A5276;
+  --pnd: #6C3483;
+  --com: #922B21;
+  --ops: #1A5F7A;
+  --ger: #1A7A5E;
+  --coord: #2471A3;
+  --sr: #2E86C1;
+  --jr: #AED6F1;
+  --jrtx: #1A3A5C;
+  --white: #FFFFFF;
+  --line: #7FB3D3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-width: 1400px; }
 
-<div style="width:100%;overflow-x:auto;padding:16px 0 32px">
-<svg id="org" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Arial,sans-serif"></svg>
+/* HEADER */
+header {
+  background: var(--hdr);
+  padding: 0 28px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--sr);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { display: flex; align-items: baseline; gap: 6px; }
+.logo-deep { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 1px; }
+.logo-sep { font-size: 20px; font-weight: 800; color: #5DADE2; }
+.logo-ai { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #5DADE2; }
+.logo-sub { font-size: 13px; color: #AABBDD; margin-left: 6px; }
+.hdr-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.hdr-date { font-size: 10px; color: #7799BB; }
+.hdr-badge { background: var(--sr); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 14px; border-radius: 20px; font-family: 'Syne', sans-serif; }
+.hdr-badge span { font-size: 9px; font-weight: 400; display: block; text-align: center; color: rgba(255,255,255,.6); }
+
+/* MAIN LAYOUT */
+.org-wrap { padding: 20px 16px 32px; overflow-x: auto; }
+.org-grid { display: flex; gap: 14px; align-items: flex-start; min-width: 1360px; }
+
+/* CEO */
+.ceo-row { display: flex; justify-content: center; margin-bottom: 0; position: relative; z-index: 10; }
+.ceo-box {
+  background: var(--ceo);
+  border: 3px solid var(--sr);
+  border-radius: 50%;
+  width: 76px; height: 76px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  box-shadow: 0 4px 16px rgba(26,58,92,.35);
+}
+.ceo-box .name { font-size: 9px; font-weight: 800; color: #fff; line-height: 1.2; text-align: center; }
+.ceo-box .role { font-size: 8px; color: rgba(255,255,255,.65); margin-top: 2px; }
+
+/* CONNECTOR from CEO */
+.ceo-connector { display: flex; flex-direction: column; align-items: center; }
+.conn-v { width: 2px; background: var(--hdr); }
+.conn-h-wrap { position: relative; }
+
+/* SECTION */
+.section {
+  border-radius: 12px;
+  padding: 12px 10px 14px;
+  border: 1.5px dashed;
+  flex: 1;
+}
+.sec-corp { background: rgba(26,82,118,.06); border-color: var(--corp); }
+.sec-com  { background: rgba(146,43,33,.06); border-color: var(--com); }
+.sec-pnd  { background: rgba(108,52,131,.07); border-color: var(--pnd); }
+.sec-ops  { background: rgba(26,95,122,.07); border-color: var(--ops); flex: 2.8; }
+
+.sec-label {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 3px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* NODES */
+.node {
+  border-radius: 7px;
+  padding: 5px 7px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.10);
+  min-width: 108px;
+  max-width: 136px;
+}
+.node .node-name { font-size: 9px; font-weight: 600; line-height: 1.3; }
+.node .node-role { font-size: 8px; line-height: 1.3; margin-top: 2px; font-style: italic; opacity: .82; }
+.n-dark  { background: #1A3A5C; color: #fff; }
+.n-corp  { background: #1A5276; color: #e0f0ff; }
+.n-ger   { background: #1A7A5E; color: #d0f5e8; }
+.n-coord { background: #2471A3; color: #cce4f6; }
+.n-sr    { background: #2E86C1; color: #daeeff; }
+.n-jr    { background: #AED6F1; color: #1A3A5C; }
+.n-pnd   { background: #6C3483; color: #eedcff; }
+.n-com   { background: #922B21; color: #ffe8e8; }
+.n-ops   { background: #1A5F7A; color: #d0eff6; }
+
+/* COLUMNS */
+.col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.row { display: flex; gap: 8px; align-items: flex-start; position: relative; }
+.row::before {
+  content: '';
+  position: absolute; top: 0;
+  left: calc(var(--left, 50%) - var(--w, 0px)/2);
+  width: var(--w, 0px);
+  height: 2px; background: var(--lc, #7fb3d3);
+}
+
+/* TREE CONNECTORS */
+.v-line { width: 2px; min-height: 14px; margin: 0 auto; }
+.vc-corp   { background: #2980B9; }
+.vc-com    { background: #C0392B; }
+.vc-pnd    { background: #8E44AD; }
+.vc-ops    { background: #1A8DAA; }
+.vc-gray   { background: #AAAAAA; border-left: 2px dashed #aaa; background: none; width:2px; }
+
+/* SUMMARY BOX */
+.sum-box {
+  background: #D8EEF9; border: 1px solid #2471A3;
+  border-radius: 6px; padding: 5px 6px;
+  min-width: 108px; max-width: 130px;
+}
+.sum-row { display: flex; justify-content: space-between; align-items: center; padding: 1px 0; }
+.sum-cargo { font-size: 8px; color: #1A3A5C; }
+.sum-hc { background: #2E86C1; color: #fff; font-size: 8px; font-weight: 700; padding: 1px 7px; border-radius: 8px; min-width: 32px; text-align: center; }
+
+/* FLAT GRID (P&D team) */
+.flat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+/* OPS TREE */
+.ops-tree { display: flex; flex-direction: column; gap: 0; width: 100%; }
+.ops-row2 { display: flex; gap: 8px; justify-content: flex-start; position: relative; margin-top: 0; }
+.ops-branch { display: flex; flex-direction: column; align-items: center; }
+
+/* BODY SHOP tag */
+.body-shop-tag {
+  font-size: 8px; color: #888; font-style: italic;
+  text-align: center; margin-bottom: 3px;
+}
+
+/* LEGEND */
+.legend { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px; justify-content: center; border-top: 1px solid #c8d8e8; margin-top: 12px; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #1A3A5C; }
+.leg-dot { width: 12px; height: 12px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">
+      <span class="logo-deep">DEEP</span>
+      <span class="logo-sep"> | </span>
+      <span class="logo-ai">AISphere</span>
+      <span class="logo-sub">— Organograma</span>
+    </div>
+    <div class="hdr-date">Última atualização: Junho/2026</div>
+  </div>
+  <div class="hdr-meta">
+    <div class="hdr-badge"><span>Total</span>58 Prestadores</div>
+  </div>
+</header>
+
+<div class="org-wrap">
+
+  <!-- CEO -->
+  <div style="display:flex;justify-content:center;margin-bottom:0;position:relative;z-index:5">
+    <div class="ceo-box">
+      <div class="name">GABRIEL<br>CAMARGO</div>
+      <div class="role">CEO</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center"><div class="v-line" style="height:14px;background:#1A3A5C"></div></div>
+  <!-- horizontal connector across sections -->
+  <div style="position:relative;margin:0 6px">
+    <div style="height:2px;background:#1A3A5C;margin:0 40px"></div>
+    <div style="position:absolute;top:0;left:10%;width:2px;height:14px;background:#2980B9"></div>
+    <div style="position:absolute;top:0;left:27%;width:2px;height:14px;background:#C0392B"></div>
+    <div style="position:absolute;top:0;left:49%;width:2px;height:14px;background:#8E44AD"></div>
+    <div style="position:absolute;top:0;left:80%;width:2px;height:14px;background:#1A8DAA"></div>
+  </div>
+
+  <div class="org-grid">
+
+    <!-- SEC 1: Corporativo -->
+    <div class="section sec-corp">
+      <div class="sec-label" style="background:var(--corp)">Áreas Corporativas</div>
+      <!-- Row 1 -->
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div class="node n-ger"><div class="node-name">Cristiano S.B.Marque</div><div class="node-role">Admin. de Redes</div></div>
+        <div class="node n-corp"><div class="node-name">Marcos Lopes</div><div class="node-role">Diretor Financeiro</div></div>
+        <div class="node n-corp"><div class="node-name">Cintia Rocha</div><div class="node-role">Head de RH</div></div>
+      </div>
+      <!-- Connectors -->
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div style="width:108px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="v-line vc-corp" style="height:12px"></div></div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="v-line vc-corp" style="height:12px"></div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div style="width:108px"></div>
+        <div class="node n-coord"><div class="node-name">Mykhann Ferreira</div><div class="node-role">Coordenador</div></div>
+        <div class="node n-jr"><div class="node-name">Yzzia Nicolli Souza</div><div class="node-role">Analista de RH</div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div style="width:108px"></div>
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="v-line vc-corp" style="height:12px"></div></div>
+        <div style="width:108px"></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div style="width:108px"></div>
+        <div class="node n-jr"><div class="node-name">Taiza Gomes Menezes</div><div class="node-role">Analista Sênior</div></div>
+      </div>
+    </div>
+
+    <!-- SEC 2: Comercial -->
+    <div class="section sec-com" style="min-width:140px;max-width:160px">
+      <div class="sec-label" style="background:var(--com)">Comercial</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+        <div class="node n-com"><div class="node-name">A Definir</div><div class="node-role">Head Comercial</div></div>
+        <div class="v-line vc-com" style="height:12px"></div>
+        <div class="node n-sr"><div class="node-name">Carlos M. Ulbricht</div><div class="node-role">Especialista</div></div>
+        <div class="v-line vc-com" style="height:12px"></div>
+        <div class="node n-jr"><div class="node-name">Thiago Castro</div><div class="node-role">Consultor Comercial</div></div>
+        <div class="v-line vc-com" style="height:12px"></div>
+        <div class="node n-jr"><div class="node-name">Leticia Machado</div><div class="node-role">Consultora Comercial</div></div>
+      </div>
+    </div>
+
+    <!-- SEC 3: P&D -->
+    <div class="section sec-pnd">
+      <div class="sec-label" style="background:var(--pnd)">Desenvolvimento de Produtos e Mercado</div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="node n-pnd" style="max-width:180px"><div class="node-name">Daniel Freire de Lima</div><div class="node-role">Estrategista e Arquiteto de Produto</div></div>
+        <div class="v-line vc-pnd" style="height:10px"></div>
+        <div style="position:relative;width:100%">
+          <div style="height:2px;background:#8E44AD;margin:0 18px"></div>
+        </div>
+        <div style="height:8px;background:transparent"></div>
+        <div class="flat-grid" style="width:100%">
+          <div class="node n-pnd"><div class="node-name">Lucas Teodoro</div><div class="node-role">Eng. Sênior</div></div>
+          <div class="node n-pnd"><div class="node-name">Leonardo Aquino</div><div class="node-role">Head de P&D</div></div>
+          <div class="node n-pnd"><div class="node-name">Kayque Prado</div><div class="node-role">Desenv. Sênior</div></div>
+          <div class="node n-pnd"><div class="node-name">Michel Fontenele</div><div class="node-role">Desenv. Sênior</div></div>
+          <div class="node n-pnd"><div class="node-name">Mario Nei Delfino</div><div class="node-role">Desenv. Sênior</div></div>
+          <div class="node n-pnd"><div class="node-name">Vitor Teofilo</div><div class="node-role">Analista de Produto</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEC 4: Operações Bradesco -->
+    <div class="section sec-ops">
+      <div class="sec-label" style="background:var(--ops)">Operações Bradesco</div>
+
+      <!-- Victor -->
+      <div style="display:flex;justify-content:center;margin-bottom:0">
+        <div class="node n-ops" style="max-width:160px"><div class="node-name">Victor Oliveira Silva</div><div class="node-role">Diretor Operacional</div></div>
+      </div>
+      <div style="display:flex;justify-content:center"><div class="v-line vc-ops" style="height:10px"></div></div>
+      <!-- H line -->
+      <div style="height:2px;background:#1A8DAA;margin:0 8px 0 8px"></div>
+      <div style="height:8px"></div>
+
+      <!-- N2 Row: Desiree | Deivisson | Alice | Carina | [Body Shop] -->
+      <div style="display:flex;gap:8px;align-items:flex-start">
+
+        <!-- Desiree branch -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <div class="node n-ger"><div class="node-name">Desiree Manoel</div><div class="node-role">Ger. Projetos</div></div>
+        </div>
+
+        <!-- Deivisson branch -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <div class="node n-ger"><div class="node-name">Deivisson G. Lima</div><div class="node-role">Ger. Engenharia</div></div>
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <!-- Clovis + Juliana -->
+          <div style="position:relative;display:flex;gap:8px">
+            <div style="position:absolute;top:0;left:25%;right:25%;height:2px;background:#1A8DAA"></div>
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-coord"><div class="node-name">Clovis Bleinat</div><div class="node-role">Coord. Engenharia</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="sum-box">
+                <div class="sum-row"><span class="sum-cargo">Eng. Sênior</span><span class="sum-hc">1 HC</span></div>
+                <div class="sum-row"><span class="sum-cargo">Eng. Pleno</span><span class="sum-hc">2 HCs</span></div>
+                <div class="sum-row"><span class="sum-cargo">Eng. IA</span><span class="sum-hc">2 HCs</span></div>
+                <div class="sum-row"><span class="sum-cargo">Eng. Dados</span><span class="sum-hc">2 HCs</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-sr"><div class="node-name">Juliana Bravo</div><div class="node-role">Desenv. Sênior</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="sum-box">
+                <div class="sum-row"><span class="sum-cargo">Dev. Pleno</span><span class="sum-hc">2 HCs</span></div>
+                <div class="sum-row"><span class="sum-cargo">Dev. Júnior</span><span class="sum-hc">6 HCs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alice branch -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <div class="node n-ger"><div class="node-name">Alice Santos</div><div class="node-role">Ger. Planejamento</div></div>
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <!-- Barbara | Caio | Elizabete -->
+          <div style="position:relative;display:flex;gap:8px">
+            <div style="position:absolute;top:0;left:12%;right:12%;height:2px;background:#1A8DAA"></div>
+            <!-- Barbara -->
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-ger"><div class="node-name">Barbara Carvalho</div><div class="node-role">Ger. Speech Analytics</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-jr"><div class="node-name">Fernanda Gamo</div><div class="node-role">An. Plan. Sênior</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="sum-box">
+                <div class="sum-row"><span class="sum-cargo">An. Monitoria</span><span class="sum-hc">4 HCs</span></div>
+                <div class="sum-row"><span class="sum-cargo">Qualidade</span><span class="sum-hc">1 HC</span></div>
+              </div>
+            </div>
+            <!-- Caio -->
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-coord"><div class="node-name">Caio Zangarini</div><div class="node-role">Coord. Planejamento</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="sum-box">
+                <div class="sum-row"><span class="sum-cargo">An. Pleno</span><span class="sum-hc">2 HCs</span></div>
+                <div class="sum-row"><span class="sum-cargo">Líder NOC</span><span class="sum-hc">1 HC</span></div>
+                <div class="sum-row"><span class="sum-cargo">An. NOC</span><span class="sum-hc">1 HC</span></div>
+              </div>
+            </div>
+            <!-- Elizabete -->
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-coord"><div class="node-name">Elizabete Clarisse</div><div class="node-role">Coord. Planejamento</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-jr"><div class="node-name">Sarah S. Ricciotti</div><div class="node-role">An. Planejamento</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carina branch -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <div class="node n-ger"><div class="node-name">Carina Ballestero</div><div class="node-role">Ger. Projetos</div></div>
+          <div class="v-line vc-ops" style="height:8px"></div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <!-- Kayque → Raquel → Tais -->
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div class="node n-ger"><div class="node-name">Kayque Prado</div><div class="node-role">Desenv. Sênior</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-sr"><div class="node-name">Raquel Mayumi</div><div class="node-role">Supervisora Proj.</div></div>
+              <div class="v-line vc-ops" style="height:8px"></div>
+              <div class="node n-jr"><div class="node-name">Tais Zamora de Matos</div><div class="node-role">An. Projetos</div></div>
+            </div>
+            <!-- Sums Carina -->
+            <div style="display:flex;flex-direction:column;align-items:center;padding-top:52px">
+              <div class="sum-box">
+                <div class="sum-row"><span class="sum-cargo">An. Projetos</span><span class="sum-hc">1 HC</span></div>
+                <div class="sum-row"><span class="sum-cargo">An. Jurídico</span><span class="sum-hc">1 HC</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body Shop (dashed) -->
+        <div style="display:flex;flex-direction:column;align-items:center;opacity:.85">
+          <div class="body-shop-tag">Body Shop</div>
+          <div class="node n-sr" style="border:1.5px dashed #999"><div class="node-name">Joyce M. Sousa</div><div class="node-role">Eng. Sênior</div></div>
+          <div class="v-line" style="height:8px;background:#aaa"></div>
+          <div class="node n-jr" style="border:1.5px dashed #999"><div class="node-name">Ana Carolina Lima</div><div class="node-role">Desenvolvedora</div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- org-grid -->
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#1A3A5C"></div>Diretores</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1A7A5E"></div>Gerentes</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#2471A3"></div>Coordenadores</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#2E86C1"></div>Sênior</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#AED6F1;border:1px solid #2E86C1"></div>Pleno / Júnior</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#6C3483"></div>P&D</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#922B21"></div>Comercial</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1A5F7A"></div>Operações</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#999;border:1px dashed #999"></div>Body Shop (externo)</div>
+  </div>
+
 </div>
-<script>
-(function(){
-const S=document.getElementById('org');
-const NS='http://www.w3.org/2000/svg';
-function mk(tag,a){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);S.appendChild(e);return e;}
-function ins(tag,a){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);S.insertBefore(e,S.firstChild);return e;}
-
-const C={
-  ceo:{bg:'#111827',bd:'#374151'},
-  dir:{bg:'#1e1b4b',bd:'#4338ca'},
-  ger:{bg:'#052e16',bd:'#16a34a'},
-  sr: {bg:'#0c2340',bd:'#2563eb'},
-  jr: {bg:'#2c1a0e',bd:'#b45309'},
-  pl: {bg:'#2d1e00',bd:'#ca8a04'},
-  ext:{bg:'#1a1535',bd:'#7c3aed'},
-};
-const TXT={'#111827':'#fff','#1e1b4b':'#e0e7ff','#052e16':'#dcfce7','#0c2340':'#dbeafe','#2c1a0e':'#fef3c7','#2d1e00':'#fef9c3','#1a1535':'#ddd6fe'};
-const SUB={'#111827':'rgba(255,255,255,.55)','#1e1b4b':'#a5b4fc','#052e16':'#86efac','#0c2340':'#93c5fd','#2c1a0e':'#fbbf24','#2d1e00':'#fde047','#1a1535':'#c4b5fd'};
-
-const BW=148, BH=46, GAPX=12, GAPY=40, STEP=BW+GAPX;
-const HEADER_H=52;
-
-function node(x,y,name,role,c,w){
-  const bw=w||BW;
-  mk('rect',{x,y,width:bw,height:BH,rx:8,fill:c.bg,stroke:c.bd,'stroke-width':'1.5'});
-  const nfs=name.length>22?'10':'11';
-  mk('text',{x:x+bw/2,y:y+15,'text-anchor':'middle','dominant-baseline':'central','font-size':nfs,'font-weight':'bold','font-family':'Arial',fill:TXT[c.bg]||'#fff'}).textContent=name;
-  const rfs=role.length>24?'9':'10';
-  mk('text',{x:x+bw/2,y:y+33,'text-anchor':'middle','dominant-baseline':'central','font-size':rfs,'font-family':'Arial',fill:SUB[c.bg]||'#aaa'}).textContent=role;
-  return {cx:x+bw/2,top:y,bot:y+BH,x,y,w:bw,h:BH};
-}
-function nodeD(x,y,name,role,c,w){
-  const bw=w||BW;
-  mk('rect',{x,y,width:bw,height:BH,rx:8,fill:c.bg,stroke:c.bd,'stroke-width':'1.5','stroke-dasharray':'5 3'});
-  const nfs=name.length>22?'10':'11';
-  mk('text',{x:x+bw/2,y:y+15,'text-anchor':'middle','dominant-baseline':'central','font-size':nfs,'font-weight':'bold','font-family':'Arial',fill:TXT[c.bg]||'#fff'}).textContent=name;
-  const rfs=role.length>24?'9':'10';
-  mk('text',{x:x+bw/2,y:y+33,'text-anchor':'middle','dominant-baseline':'central','font-size':rfs,'font-family':'Arial',fill:SUB[c.bg]||'#aaa'}).textContent=role;
-  return {cx:x+bw/2,top:y,bot:y+BH,x,y,w:bw,h:BH};
-}
-function sumB(x,y,area,cargo,hc){
-  const h=60;
-  mk('rect',{x,y,width:BW,height:h,rx:6,fill:'#12192a',stroke:'#1e3a5f','stroke-width':'1'});
-  mk('text',{x:x+BW/2,y:y+11,'text-anchor':'middle','dominant-baseline':'central','font-size':'8','font-family':'Arial',fill:'#64748b'}).textContent=area.toUpperCase();
-  mk('text',{x:x+BW/2,y:y+27,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'bold','font-family':'Arial',fill:'#cbd5e1'}).textContent=cargo;
-  mk('rect',{x:x+BW/2-20,y:y+38,width:40,height:14,rx:7,fill:'#1e3a5f'});
-  mk('text',{x:x+BW/2,y:y+45,'text-anchor':'middle','dominant-baseline':'central','font-size':'9','font-weight':'bold','font-family':'Arial',fill:'#60a5fa'}).textContent=hc;
-  return {cx:x+BW/2,top:y,bot:y+h,x,w:BW};
-}
-function vl(x,y1,y2,c,da){mk('line',{x1:x,y1,x2:x,y2,stroke:c||'#475569','stroke-width':'1.5',...(da?{'stroke-dasharray':da}:{})});}
-function hl(x1,x2,y,c,da){if(x1>x2)[x1,x2]=[x2,x1];mk('line',{x1,y1:y,x2,y2:y,stroke:c||'#475569','stroke-width':'1.5',...(da?{'stroke-dasharray':da}:{})});}
-function conn(par,kids,c){
-  const my=par.bot+18; vl(par.cx,par.bot,my,c);
-  if(kids.length===1){vl(kids[0].cx,my,kids[0].top,c);}
-  else{hl(kids[0].cx,kids[kids.length-1].cx,my,c);kids.forEach(k=>vl(k.cx,my,k.top,c));}
-}
-function connV(p,c,col){vl(p.cx,p.bot,c.top,col||'#475569');}
-function fLabel(cx,y,txt,bg,tc){
-  const tw=txt.length*7.5+24;
-  mk('rect',{x:cx-tw/2,y:y-10,width:tw,height:20,rx:10,fill:bg});
-  mk('text',{x:cx,y:y+1,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'bold','font-family':'Arial',fill:tc,'letter-spacing':'0.5'}).textContent=txt;
-}
-
-const CEO_Y=HEADER_H+30, LABEL_Y=CEO_Y+BH+30;
-const R1=LABEL_Y+24, R2=R1+BH+GAPY, R3=R2+BH+GAPY, R4=R3+BH+GAPY, SUM_Y=R4+BH+24;
-
-// ── FRENTE 1 ──────────────────────────────────────────────
-const F1x=24, F1pad=16;
-const x_TI=F1x+F1pad, x_FIN=x_TI+STEP, x_RH=x_FIN+STEP;
-const nTI  = node(x_TI,  R1,'Cristiano S.B.Marque','Administrador de Redes',C.ger);
-const nFIN = node(x_FIN, R1,'Marcos Lopes','Diretor Financeiro',C.dir);
-const nRH  = node(x_RH,  R1,'Cintia Rocha','Head de RH',C.dir);
-const nMYK = node(x_FIN, R2,'Mykhann Ferreira','Coordenador Financeiro',C.sr);
-const nTAI = node(x_FIN, R3,'Taiza Gomes Menezes','Analista Sênior',C.jr);
-const nYZZ = node(x_RH,  R2,'Yzzia Nicolli Souza','Analista de RH',C.jr);
-connV(nFIN,nMYK); connV(nMYK,nTAI); connV(nRH,nYZZ);
-const F1w=STEP*3+F1pad, F1bottom=R3+BH+F1pad;
-
-// ── FRENTE 2 ──────────────────────────────────────────────
-const F2x=F1x+F1w+20, F2pad=16;
-const F2people=[
-  {n:'Daniel Freire de Lima', r:'Estrategista e Arquiteto de Produto'},
-  {n:'Lucas Teodoro',         r:'Engenheiro Sênior'},
-  {n:'Leonardo Aquino',       r:'Novos Negócios'},
-  {n:'Carlos M. Ulbricht',    r:'Gerente Comercial'},
-  {n:'Vitor Teofilo',         r:'Analista de Produto'},
-  {n:'Thiago Castro',         r:'Consultor Comercial'},
-  {n:'Leticia Machado',       r:'Consultora Comercial'},
-];
-const F2cols=3;
-F2people.forEach(({n,r},i)=>{
-  const col=i%F2cols, row=Math.floor(i/F2cols);
-  nodeD(F2x+F2pad+col*STEP, R1+row*(BH+12), n, r, C.ext);
-});
-const F2rows=Math.ceil(F2people.length/F2cols);
-const F2w=STEP*F2cols+F2pad, F2bottom=R1+F2rows*(BH+12)-12+F2pad;
-
-// ── FRENTE 3 ──────────────────────────────────────────────
-const F3x=F2x+F2w+20, F3pad=16;
-const c0=F3x+F3pad;
-const clo_cx=c0+STEP*1+BW/2, jul_cx=c0+STEP*2+BW/2;
-const dei_cx=(clo_cx+jul_cx)/2;
-const nDES = node(c0,           R2,'Desiree Manoel','Gerente de Projetos',C.ger);
-const nDEI = node(dei_cx-BW/2, R2,'Deivisson G. Lima','Gerente de Engenharia',C.ger);
-const ali_cx=c0+STEP*3+(STEP*3+BW)/2;
-const nALI = node(ali_cx-BW/2, R2,'Alice Santos','Gerente de Planejamento',C.ger);
-const nCAR = node(c0+STEP*7,   R2,'Carina C. Ballestero','Gerente de Projetos',C.ger);
-const vic_cx=(nDES.cx+nCAR.cx+BW)/2;
-const nVIC = node(vic_cx-80, R1,'Victor Oliveira Silva','Diretor Operacional',C.dir,160);
-conn(nVIC,[nDES,nDEI,nALI,nCAR]);
-const nCLO = node(c0+STEP*1, R3,'Clovis Bleinat','Coordenador de Engenharia',C.sr);
-const nJUL = node(c0+STEP*2, R3,'Juliana Bravo','Desenvolvedora Sênior',C.sr);
-conn(nDEI,[nCLO,nJUL]);
-const nBAR  = node(c0+STEP*3, R3,'Barbara Carvalho','Gerente de Speech Analytics',C.ger);
-const nCAI  = node(c0+STEP*4, R3,'Caio Zangarini','Coordenador de Planejamento',C.sr);
-const nELI  = node(c0+STEP*5, R3,'Elizabete Clarisse','Coordenadora de Planejamento',C.sr);
-const nRAQ  = node(c0+STEP*6, R3,'Raquel Mayumi','Supervisora de Projetos',C.sr);
-conn(nALI,[nBAR,nCAI,nELI,nRAQ]);
-const nSAR  = node(c0+STEP*5, R4,'Sarah S. Ricciotti','Analista de Dados Júnior',C.jr);
-connV(nELI,nSAR);
-const nTAIS = node(c0+STEP*6, R4,'Tais Zamora de Matos','Analista de Projetos',C.jr);
-connV(nRAQ,nTAIS);
-const nKAY = node(c0+STEP*7, R3,'Kayque Prado','Desenvolvedor Sênior',C.ger);
-conn(nCAR,[nKAY]);
-
-let sy1=SUM_Y;
-[['Engenharia','Engenheiro Sênior','1 HC'],['Engenharia','Engenheiro Pleno','2 HCs'],
- ['Engenharia','Engenheiro de IA','1 HC'],['Engenharia','Engenheiro de Dados','1 HC'],
- ['Engenharia','Engenheira Dados Áudio','1 HC']].forEach(([a,c,h],i)=>{sumB(nCLO.x,sy1,a,c,h);if(i===0)vl(nCLO.cx,nCLO.bot,sy1);sy1+=66;});
-let sy2=SUM_Y;
-[['Desenvolvimento','Desenvolvedor Pleno','4 HCs'],['Desenvolvimento','Desenvolvedor Full Stack','1 HC'],
- ['Desenvolvimento','Desenvolvedor','2 HCs'],['Engenharia','Engenheiro de IA','1 HC']].forEach(([a,c,h],i)=>{sumB(nJUL.x,sy2,a,c,h);if(i===0)vl(nJUL.cx,nJUL.bot,sy2);sy2+=66;});
-let sy3=SUM_Y;
-[['Speech Analytics','Analista de Monitoria','2 HCs'],['Speech Analytics','Qualidade','1 HC'],
- ['Operações Bradesco','Analista Júnior','1 HC'],['Planejamento','Analista de Planejamento','1 HC']].forEach(([a,c,h],i)=>{sumB(nBAR.x,sy3,a,c,h);if(i===0)vl(nBAR.cx,nBAR.bot,sy3);sy3+=66;});
-let sy4=SUM_Y;
-[['Planejamento','Analista Pleno','2 HCs'],['NOC','Líder de NOC','1 HC'],
- ['NOC','Analista de NOC Júnior','1 HC']].forEach(([a,c,h],i)=>{sumB(nCAI.x,sy4,a,c,h);if(i===0)vl(nCAI.cx,nCAI.bot,sy4);sy4+=66;});
-let sy5=R3+BH+18;
-[['Projetos','Supervisora de Projetos','1 HC'],['Projetos','Analista de Projetos','1 HC'],
- ['Operações Bradesco','Analista Jurídico','1 HC']].forEach(([a,c,h])=>{sumB(c0+STEP*8,sy5,a,c,h);sy5+=66;});
-const jCarY=nCAR.bot+18;
-vl(nCAR.cx,nCAR.bot,jCarY);
-hl(nKAY.cx,c0+STEP*8+BW/2,jCarY);
-vl(nKAY.cx,jCarY,nKAY.top);
-vl(c0+STEP*8+BW/2,jCarY,R3+BH+18);
-
-const F3w=STEP*9+F3pad*2;
-const F3bottom=Math.max(sy1,sy2,sy3,sy4,sy5,nSAR.bot,nTAIS.bot)+F3pad;
-
-// ── CEO ───────────────────────────────────────────────────
-const totalW=F3x+F3w+24;
-const nCEO=node(totalW/2-80,CEO_Y,'Gabriel Camargo','CEO',C.ceo,160);
-const jy=CEO_Y+BH+16;
-const f1cx=F1x+F1w/2, f2cx=F2x+F2w/2, f3cx=F3x+F3w/2;
-vl(nCEO.cx,nCEO.bot,jy);
-hl(f1cx,f3cx,jy);
-vl(f1cx,jy,LABEL_Y+2,'#475569');
-vl(f2cx,jy,LABEL_Y+2,'#7c3aed','5 3');
-vl(f3cx,jy,LABEL_Y+2,'#475569');
-
-// ── backgrounds ───────────────────────────────────────────
-const fTop=LABEL_Y-12, fBot=Math.max(F1bottom,F2bottom,F3bottom)+8;
-ins('rect',{x:F1x,y:fTop,width:F1w,height:fBot-fTop,rx:14,fill:'rgba(5,46,22,0.2)',stroke:'#16a34a','stroke-width':'2','stroke-dasharray':'7 3'});
-ins('rect',{x:F2x,y:fTop,width:F2w,height:fBot-fTop,rx:14,fill:'rgba(30,21,53,0.28)',stroke:'#7c3aed','stroke-width':'2','stroke-dasharray':'7 3'});
-ins('rect',{x:F3x,y:fTop,width:F3w,height:fBot-fTop,rx:14,fill:'rgba(15,30,60,0.22)',stroke:'#2563eb','stroke-width':'2','stroke-dasharray':'7 3'});
-fLabel(F1x+F1w/2,LABEL_Y,'Áreas Corporativas','#16a34a','#fff');
-fLabel(F2x+F2w/2,LABEL_Y,'Desenvolvimento de Produtos e Mercado','#7c3aed','#fff');
-fLabel(F3x+F3w/2,LABEL_Y,'Operações Bradesco','#2563eb','#fff');
-
-// ── HEADER ────────────────────────────────────────────────
-const totalH=fBot+40;
-S.setAttribute('width',totalW);
-S.setAttribute('height',totalH);
-S.setAttribute('viewBox',`0 0 ${totalW} ${totalH}`);
-
-mk('rect',{x:0,y:0,width:totalW,height:HEADER_H,fill:'#0f172a'});
-mk('line',{x1:0,y1:HEADER_H,x2:totalW,y2:HEADER_H,stroke:'#1e3a5f','stroke-width':'1.5'});
-
-// "Deep" in white, "|" in blue, "AISphere" in electric blue, "- Organograma" in gray
-const ty = HEADER_H/2+1;
-// measure approximate text positions
-const t1 = mk('text',{x:24,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#ffffff'});
-t1.textContent='Deep';
-const t2 = mk('text',{x:72,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#3b82f6'});
-t2.textContent='|';
-const t3 = mk('text',{x:86,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'15','font-weight':'bold','font-family':'Arial',fill:'#60a5fa'});
-t3.textContent='AISphere';
-const t4 = mk('text',{x:206,y:ty,'text-anchor':'start','dominant-baseline':'central','font-size':'13','font-weight':'normal','font-family':'Arial',fill:'#94a3b8'});
-t4.textContent='— Organograma';
-
-// right side: date + HC badge
-mk('text',{x:totalW-24,y:HEADER_H/2-8,'text-anchor':'end','dominant-baseline':'central','font-size':'9','font-family':'Arial',fill:'#64748b'}).textContent='Referência: Jun/2026';
-mk('text',{x:totalW-68,y:HEADER_H/2+10,'text-anchor':'end','dominant-baseline':'central','font-size':'10','font-family':'Arial',fill:'#94a3b8'}).textContent='Total de Prestadores:';
-mk('rect',{x:totalW-58,y:HEADER_H/2+2,width:46,height:18,rx:9,fill:'#2563eb'});
-mk('text',{x:totalW-35,y:HEADER_H/2+11,'text-anchor':'middle','dominant-baseline':'central','font-size':'11','font-weight':'bold','font-family':'Arial',fill:'#ffffff'}).textContent='57 HCs';
-
-})();
-</script>
+</body>
+</html>
